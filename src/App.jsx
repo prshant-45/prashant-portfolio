@@ -21,7 +21,7 @@ const DATA = {
   github: { label: "GitHub", url: "https://github.com/prshant-45" },
   resumeFileName: "Prashant_Barik_Resume.pdf",
 
-  pitch: "Computer Science undergraduate graduating in 2026 (CGPA 8.03/10). Fresher with no prior work experience, but with hands-on project experience building full stack, AI-integrated applications using Java, Spring Boot, and React.js. Comfortable designing REST APIs and working across relational databases.",
+  pitch: "Computer Science undergraduate graduating in 2026 (CGPA 8.23/10). Fresher with no prior work experience, but with hands-on project experience building full stack, AI-integrated applications using Java, Spring Boot, and React.js. Comfortable designing REST APIs and working across relational databases.",
 
   skills: [
     { cat: "Languages", items: ["Java", "JavaScript", "HTML", "CSS"] },
@@ -47,7 +47,7 @@ const DATA = {
   ],
 
   education: [
-    { title: "B.Tech, Computer Science & Engineering", sub: "Oxford College of Engineering & Management", meta: "2022 – 2026", score: "CGPA 8.03/10" },
+    { title: "B.Tech, Computer Science & Engineering", sub: "Oxford College of Engineering & Management", meta: "2022 – 2026", score: "CGPA 8.23/10" },
     { title: "12th Standard", sub: "Higher Secondary", meta: "2020 – 2022", score: "70%" },
     { title: "10th Standard", sub: "Secondary School", meta: "2019 – 2020", score: "65%" },
   ],
