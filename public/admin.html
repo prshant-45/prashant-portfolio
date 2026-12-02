@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio admin</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{font:15px/1.5 system-ui,sans-serif;max-width:880px;margin:auto;padding:24px 18px 0;background:Canvas;color:CanvasText}
+h1{font-size:24px}h2{font-size:18px;margin:32px 0 12px}
+p,small{opacity:.7}
+label{display:grid;gap:4px;font-weight:600;font-size:13px}
+input,textarea{width:100%;padding:9px 10px;border:1px solid #8886;border-radius:8px;background:Field;color:FieldText;font:inherit;font-weight:400}
+textarea{min-height:90px}.row textarea{min-height:70px}
+input[type=color]{padding:2px;height:38px}
+.g,.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.row{padding:12px;border:1px solid #8886;border-radius:10px;margin-bottom:10px;align-items:end}
+button{padding:9px 16px;border:0;border-radius:8px;background:#3d5bd9;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.x{background:#b91c1c}
+.bar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 0;margin-top:30px;background:Canvas;border-top:1px solid #8886}
+.pv{width:34px;height:34px;background:#fff;border-radius:6px;padding:4px;align-self:center}
+</style>
+</head>
+<body>
+<h1>Portfolio admin</h1>
+<p>Change anything below, then press Publish. The live site updates in about a minute. No code needed.</p>
+<h2>GitHub connection</h2>
+<div class="g">
+ <label>Repository<input id="repo" value="prshant-45/prashant-portfolio"></label>
+ <label>Access token<input id="tk" type="password" placeholder="github_pat_..."></label>
+</div>
+<small>The token is saved in this browser only. README.md explains how to create one.</small>
+<div id="ed"></div>
+<div class="bar"><button id="pub">Publish</button><button id="dl" style="background:#475569">Download data.json</button><span id="st"></span></div>
+<script>
+const $=s=>document.querySelector(s),
+el=(t,p={},...c)=>{const n=Object.assign(document.createElement(t),p);n.append(...c);return n},
+ico=i=>/^(https?:|assets\/|data:)/.test(i)?i:`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${i}/${i}-original.svg`,
+enc=s=>btoa(unescape(encodeURIComponent(s))),
+b64=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)}),
+ext=f=>f.name.split('.').pop().toLowerCase(),
+cfg=()=>({repo:$('#repo').value.trim(),tk:$('#tk').value.trim()}),
+hd=t=>({Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}),
+say=m=>$('#st').textContent=m,
+T=[['gh-pages',''],['main','public/']];
+let D={},P={};
+
+function field(o,k,label,type){
+ const a=type=='area',i=el(a?'textarea':'input',{value:o[k]||(type=='color'?'#5b7fff':''),oninput:()=>o[k]=i.value});
+ if(!a)i.type=type||'text';
+ return el('label',{},label,i)}
+
+function file(o,k,label,path,accept){
+ const i=el('input',{type:'file',accept,onchange:async()=>{const f=i.files[0];if(!f)return;const p=path(f);P[p]=await b64(f);o[k]=p+'?v='+Date.now();n.textContent=f.name+' selected. Press Publish to upload it.'}}),
+ n=el('small',{},o[k]||'Nothing uploaded yet');
+ return el('label',{},label,i,n)}
+
+function list(key,title,cols){
+ D[key]??=[];
+ const box=el('div'),draw=()=>box.replaceChildren(...D[key].map((it,i)=>{
+  const r=el('div',{className:'row'},...cols.map(([k,l,t])=>t=='file'?file(it,k,l,f=>'assets/docs/'+f.name.replace(/[^\w.-]/g,'_'),'*'):field(it,k,l,t)),el('button',{className:'x',textContent:'Remove',onclick:()=>{D[key].splice(i,1);draw()}}));
+  if(key=='skills'){
+   const m=el('img',{className:'pv',onerror:()=>{m.src.includes('-original')?m.src=m.src.replace('-original','-plain'):m.style.visibility='hidden'}}),
+   up=()=>{m.style.visibility=it.icon?'':'hidden';if(it.icon)m.src=ico(it.icon)};
+   r.onchange=up;up();r.prepend(m)}
+  return r}));
+ draw();
+ return el('div',{},el('h2',{},title),box,el('button',{textContent:'Add',onclick:()=>{D[key].push({});draw()}}))}
+
+function render(){
+ D.linkedin??={label:'LinkedIn'};D.github??={label:'GitHub'};
+ $('#ed').replaceChildren(
+  el('h2',{},'Profile'),
+  el('div',{className:'g'},...[['name','Full name'],['role','Job title'],['status','Status (for example Fresher)'],['batch','Batch year'],['location','Location'],['phone','Phone'],['email','Email'],['resumeFileName','Resume download name'],['accent','Accent colour','color']].map(a=>field(D,a[0],a[1],a[2])),field(D.linkedin,'url','LinkedIn URL'),field(D.github,'url','GitHub URL')),
+  el('div',{className:'g',style:'margin-top:12px'},field(D,'pitch','Intro paragraph','area')),
+  el('h2',{},'Photo and resume'),
+  el('div',{className:'g'},file(D,'photo','Profile photo',f=>'assets/profile.'+ext(f),'image/*'),file(D,'resume','Resume (PDF)',f=>'resume.'+ext(f),'.pdf,.doc,.docx')),
+  list('skills','Skills',[['cat','Group (for example Languages)'],['name','Skill'],['icon','Logo name (see devicon.dev) or image URL']]),
+  list('projects','Projects',[['title','Title'],['tags','Tech tags, comma separated'],['bullets','What you built, one line each','area'],['sourceUrl','GitHub link']]),
+  list('education','Education',[['title','Course or level'],['sub','Institution'],['meta','Years'],['score','Score']]),
+  list('certifications','Certificates and documents',[['name','Name'],['issuer','Issued by'],['url','Certificate file','file']]))}
+
+async function put(p,c){
+ const {repo,tk}=cfg(),h=hd(tk);
+ for(const [br,pre] of T){
+  const u=`https://api.github.com/repos/${repo}/contents/${pre}${p}`,g=await fetch(`${u}?ref=${br}`,{headers:h}),
+  r=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'Update '+p,content:c,branch:br,sha:g.ok?(await g.json()).sha:undefined})});
+  if(!r.ok)throw Error(br+' / '+p+': '+(await r.json()).message)}}
+
+$('#pub').onclick=async()=>{
+ const c=cfg();if(!c.tk)return say('Add your GitHub access token first.');
+ try{localStorage.adm=JSON.stringify(c);
+  for(const p in P){say('Uploading '+p+'...');await put(p,P[p]);delete P[p]}
+  say('Saving data.json...');await put('data.json',enc(JSON.stringify(D,null,2)));
+  say('Published. Your site updates in about a minute.')}
+ catch(x){say('Could not publish: '+x.message)}};
+
+$('#dl').onclick=()=>el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'})),download:'data.json'}).click();
+
+(async()=>{
+ try{const s=JSON.parse(localStorage.adm);$('#repo').value=s.repo;$('#tk').value=s.tk}catch(_){}
+ const c=cfg();
+ try{
+  if(c.tk){const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/data.json?ref=gh-pages`,{headers:{...hd(c.tk),Accept:'application/vnd.github.raw+json'}});if(r.ok)D=JSON.parse(await r.text())}
+  if(!D.name)D=await (await fetch('data.json?t='+Date.now())).json()}
+ catch(_){say('Could not load data.json. Open this page from your live site.')}
+ render()})();
+</script>
+</body>
+</html>
