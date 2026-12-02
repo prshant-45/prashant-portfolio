@@ -1,0 +1,179 @@
+{
+  "name": "Prashant Barik",
+  "role": "Java Full Stack Developer",
+  "status": "Fresher",
+  "batch": "2026",
+  "location": "Hyderabad, India",
+  "phone": "+91 7735930679",
+  "email": "barikprashant52@gmail.com",
+  "linkedin": {
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/prashantbarik11/"
+  },
+  "github": {
+    "label": "GitHub",
+    "url": "https://github.com/prshant-45"
+  },
+  "accent": "#5b7fff",
+  "photo": "assets/profile.jpg",
+  "resume": "resume.pdf",
+  "resumeFileName": "Prashant_Barik_Resume.pdf",
+  "pitch": "Computer Science undergraduate graduating in 2026 (CGPA 8.23/10). Fresher with no prior work experience, but with hands-on project experience building full stack, AI-integrated applications using Java, Spring Boot, and React.js. Comfortable designing REST APIs and working across relational databases.",
+  "skills": [
+    {
+      "cat": "Languages",
+      "name": "Java",
+      "icon": "java"
+    },
+    {
+      "cat": "Languages",
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "cat": "Languages",
+      "name": "HTML",
+      "icon": "html5"
+    },
+    {
+      "cat": "Languages",
+      "name": "CSS",
+      "icon": "css3"
+    },
+    {
+      "cat": "Frameworks & Libraries",
+      "name": "Spring Boot",
+      "icon": "spring"
+    },
+    {
+      "cat": "Frameworks & Libraries",
+      "name": "Spring MVC",
+      "icon": "spring"
+    },
+    {
+      "cat": "Frameworks & Libraries",
+      "name": "Spring Data JPA",
+      "icon": "spring"
+    },
+    {
+      "cat": "Frameworks & Libraries",
+      "name": "Hibernate",
+      "icon": "hibernate"
+    },
+    {
+      "cat": "Frameworks & Libraries",
+      "name": "React.js",
+      "icon": "react"
+    },
+    {
+      "cat": "Databases",
+      "name": "Oracle SQL",
+      "icon": "oracle"
+    },
+    {
+      "cat": "Databases",
+      "name": "MySQL",
+      "icon": "mysql"
+    },
+    {
+      "cat": "Tools & Platforms",
+      "name": "Git",
+      "icon": "git"
+    },
+    {
+      "cat": "Tools & Platforms",
+      "name": "GitHub",
+      "icon": "github"
+    },
+    {
+      "cat": "Tools & Platforms",
+      "name": "Maven",
+      "icon": "maven"
+    },
+    {
+      "cat": "Tools & Platforms",
+      "name": "Postman",
+      "icon": "postman"
+    },
+    {
+      "cat": "Tools & Platforms",
+      "name": "IntelliJ IDEA",
+      "icon": "intellij"
+    },
+    {
+      "cat": "Tools & Platforms",
+      "name": "Eclipse",
+      "icon": "eclipse"
+    },
+    {
+      "cat": "Tools & Platforms",
+      "name": "VS Code",
+      "icon": "vscode"
+    },
+    {
+      "cat": "Core Concepts",
+      "name": "OOP",
+      "icon": ""
+    },
+    {
+      "cat": "Core Concepts",
+      "name": "Collections",
+      "icon": ""
+    },
+    {
+      "cat": "Core Concepts",
+      "name": "Exception Handling",
+      "icon": ""
+    },
+    {
+      "cat": "Core Concepts",
+      "name": "Multithreading",
+      "icon": ""
+    },
+    {
+      "cat": "Core Concepts",
+      "name": "Java 8 Features",
+      "icon": ""
+    },
+    {
+      "cat": "Core Concepts",
+      "name": "REST API Design",
+      "icon": ""
+    }
+  ],
+  "projects": [
+    {
+      "title": "AI Email Assistant",
+      "tags": "Java, Spring Boot, React.js, Gemini 2.5 Flash, Chrome Extension",
+      "bullets": "Built an AI-powered Gmail reply generator using Google's Gemini 2.5 Flash API to draft context-aware email responses\nDesigned and implemented the backend with Spring Boot, exposing REST APIs for prompt construction and response generation\nBuilt a responsive React.js frontend for reviewing and editing AI-generated drafts before sending\nDeveloped a Chrome Extension to integrate the assistant directly into the Gmail interface",
+      "sourceUrl": "https://github.com/prshant-45/email-assistant"
+    }
+  ],
+  "education": [
+    {
+      "title": "B.Tech, Computer Science & Engineering",
+      "sub": "Oxford College of Engineering & Management",
+      "meta": "2022 – 2026",
+      "score": "CGPA 8.23/10"
+    },
+    {
+      "title": "12th Standard",
+      "sub": "Higher Secondary",
+      "meta": "2020 – 2022",
+      "score": "70%"
+    },
+    {
+      "title": "10th Standard",
+      "sub": "Secondary School",
+      "meta": "2019 – 2020",
+      "score": "65%"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Java Full Stack Development",
+      "issuer": "Naresh i Technologies",
+      "url": ""
+    }
+  ]
+}
