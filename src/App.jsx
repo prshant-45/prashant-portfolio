@@ -117,7 +117,32 @@ const CSS = `
   .pf-skill-tag{ font-family:var(--font-mono); font-size:12px; background:var(--surface-2); border:1px solid var(--border); padding:6px 10px; border-radius:8px; color:var(--ink); }
 
   .pf-project-card{ background:var(--bg); border:1px solid var(--border); border-radius:22px; overflow:hidden; display:grid; grid-template-columns:.9fr 1.1fr; }
-  .pf-project-visual{ background:linear-gradient(155deg, var(--accent) 0%, var(--accent-dim) 100%); display:flex; align-items:center; justify-content:center; padding:40px; min-height:260px; }
+  .pf-project-visual{ position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:38px; min-height:300px;
+    background:radial-gradient(circle at 18% 12%, rgba(255,255,255,0.24), transparent 46%), linear-gradient(155deg, var(--accent) 0%, var(--accent-dim) 100%); }
+  .pf-project-visual::after{ content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size:28px 28px; -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 25%, transparent 78%); mask-image:radial-gradient(circle at 50% 50%, #000 25%, transparent 78%); }
+  .pf-project-visual > img{ position:relative; z-index:1; width:100%; max-height:340px; object-fit:cover; border-radius:14px; box-shadow:0 26px 54px rgba(0,0,0,0.38); }
+  .pf-mock{ position:relative; z-index:1; width:100%; max-width:380px; border-radius:14px; overflow:hidden; background:var(--surface); border:1px solid var(--border); box-shadow:0 28px 60px rgba(0,0,0,0.38); transform:rotate(-2deg); }
+  .pf-mock-bar{ display:flex; align-items:center; gap:6px; padding:11px 14px; background:var(--surface-2); border-bottom:1px solid var(--border); }
+  .pf-mock-bar i{ width:9px; height:9px; border-radius:50%; background:#ff6b6b; }
+  .pf-mock-bar i:nth-child(2){ background:#ffbd4a; }
+  .pf-mock-bar i:nth-child(3){ background:#4ade80; }
+  .pf-mock-bar span{ flex:1; margin-left:10px; padding:3px 10px; border-radius:6px; background:var(--bg); color:var(--muted); font-family:var(--font-mono); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pf-mock-body{ display:grid; gap:14px; padding:22px 22px 24px; }
+  .pf-mock-title{ font-family:var(--font-display); font-weight:700; font-size:20px; line-height:1.2; color:var(--ink); }
+  .pf-mock-lines{ display:grid; gap:8px; }
+  .pf-mock-lines b{ display:block; height:8px; border-radius:4px; background:var(--border); }
+  .pf-mock-lines b:nth-child(2){ width:84%; }
+  .pf-mock-lines b:nth-child(3){ width:58%; }
+  .pf-mock-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .pf-mock-chips span{ font-family:var(--font-mono); font-size:11px; padding:4px 9px; border-radius:99px; background:rgba(91,127,255,0.14); color:var(--accent); }
+  .pf-project-visual.has-img{ padding:0; min-height:320px; }
+  .pf-project-visual.has-img::after{ display:none; }
+  .pf-project-visual.has-img::before{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(to top, rgba(6,10,22,0.78) 0%, rgba(6,10,22,0) 55%); }
+  .pf-project-visual.has-img > img{ position:absolute; inset:0; z-index:0; width:100%; height:100%; max-height:none; border-radius:0; box-shadow:none; object-fit:cover; }
+  .pf-vchips{ position:absolute; z-index:2; left:20px; right:20px; bottom:18px; display:flex; flex-wrap:wrap; gap:8px; }
+  .pf-vchips span{ font-family:var(--font-mono); font-size:11.5px; color:#fff; padding:5px 11px; border-radius:99px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
   .pf-project-body{ padding:36px 38px; }
   .pf-project-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
   .pf-project-tag{ font-family:var(--font-mono); font-size:11.5px; background:rgba(91,127,255,0.14); color:var(--accent); padding:5px 10px; border-radius:99px; }
@@ -317,7 +342,6 @@ function PortfolioView({ DATA, theme, setTheme }) {
               <div className="pf-photo-frame">
                 <Photo src={DATA.photo} name={DATA.name} />
               </div>
-              
             </div>
           </div>
         </div>
@@ -361,11 +385,22 @@ function PortfolioView({ DATA, theme, setTheme }) {
           {DATA.projects.map((p) => (
             <Reveal key={p.title}>
               <div className="pf-project-card">
-                <div className="pf-project-visual">
-                  <Mail size={72} color="#fff" strokeWidth={1.3} opacity={0.9} />
+                <div className={"pf-project-visual" + (p.image ? " has-img" : "")}>
+                  {p.image ? (
+                    <><img src={asset(p.image)} alt={p.title} /><div className="pf-vchips">{csv(p.tags).slice(0, 3).map((t) => <span key={t}>{t}</span>)}</div></>
+                  ) : (
+                    <div className="pf-mock">
+                      <div className="pf-mock-bar"><i /><i /><i /><span>app/{String(p.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}</span></div>
+                      <div className="pf-mock-body">
+                        <div className="pf-mock-title">{p.title}</div>
+                        <div className="pf-mock-lines"><b /><b /><b /></div>
+                        <div className="pf-mock-chips">{csv(p.tags).slice(0, 4).map((t) => <span key={t}>{t}</span>)}</div>
+                      </div>
+                    </div>
+                  )}
                 </div>
                 <div className="pf-project-body">
-                  <div className="pf-project-tags">
+                  <div className="pf-project-tags" style={p.image ? { display: "none" } : undefined}>
                     {csv(p.tags).map((t) => <span className="pf-project-tag" key={t}>{t}</span>)}
                   </div>
                   <h3>{p.title}</h3>
