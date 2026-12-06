@@ -146,7 +146,8 @@
       "title": "AI Email Assistant",
       "tags": "Java, Spring Boot, React.js, Gemini 2.5 Flash, Chrome Extension",
       "bullets": "Built an AI-powered Gmail reply generator using Google's Gemini 2.5 Flash API to draft context-aware email responses\nDesigned and implemented the backend with Spring Boot, exposing REST APIs for prompt construction and response generation\nBuilt a responsive React.js frontend for reviewing and editing AI-generated drafts before sending\nDeveloped a Chrome Extension to integrate the assistant directly into the Gmail interface",
-      "sourceUrl": "https://github.com/prshant-45/email-assistant"
+      "sourceUrl": "https://github.com/prshant-45/email-assistant",
+      "image": "assets/project-email-assistant.jpg"
     }
   ],
   "education": [
